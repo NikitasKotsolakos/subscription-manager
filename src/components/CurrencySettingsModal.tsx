@@ -84,14 +84,14 @@ function CurrencySettingsModal({ isOpen, onClose, currentCurrency, onSave }: Cur
               {/* Ensure the selected currency is always an option */}
               {selectedCurrencyOption && !filteredCurrencies.some(([code]) => code === selectedCurrency) && (
                 <option key={selectedCurrencyOption[0]} value={selectedCurrencyOption[0]}>
-                  {selectedCurrencyOption[0]} - {selectedCurrencyOption[1]} ({getSymbolFromCurrency(selectedCurrencyOption[0]) || 'N/A'})
+                  {selectedCurrencyOption[0]} - {String(selectedCurrencyOption[1])} ({getSymbolFromCurrency(selectedCurrencyOption[0]) || 'N/A'})
                 </option>
               )}
               
               {/* Render filtered currency options */}
               {filteredCurrencies.map(([code, name]) => (
                 <option key={code} value={code}>
-                  {code} - {name} ({getSymbolFromCurrency(code) || 'N/A'})
+                  {code} - {String(name)} ({getSymbolFromCurrency(code) || 'N/A'})
                 </option>
               ))}
             </select>
